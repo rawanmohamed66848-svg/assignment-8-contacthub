@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContactHub - Smart Contact Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+ 
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+  <header>
+    <nav class="wrap">
+      <div class="row">
+        <span class="icon purple"><i class="fa-solid fa-address-book"></i></span>
+        <div>
+          <h1>Contact<b>Hub</b></h1><small>Smart Contact Manager</small>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="addBtn"><i class="fa-solid fa-plus"></i> Add Contact</button>
+        <button class="tool" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+        <button class="tool" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+        <span class="icon dark small"><i class="fa-solid fa-user"></i></span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="card stat"><span class="icon blue"><i class="fa-solid fa-users"></i></span>
+        <div><small>TOTAL</small><strong id="total">0</strong></div>
+      </div>
+      <div class="card stat"><span class="icon orange"><i class="fa-solid fa-star"></i></span>
+        <div><small>FAVORITES</small><strong id="favCount">0</strong></div>
+      </div>
+      <div class="card stat"><span class="icon red"><i class="fa-solid fa-heart-pulse"></i></span>
+        <div><small>EMERGENCY</small><strong id="emgCount">0</strong></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section>
+        <h2>All Contacts</h2>
+        <p class="muted">Manage and organize your <span id="count">0</span> contacts</p>
+        <input type="search" id="search" placeholder="Search by name, phone, or email...">
+        <div id="list"></div>
+      </section>
+      <aside>
+        <div class="card side fav">
+          <div class="side-head row"><span class="icon orange small"><i class="fa-solid fa-star"></i></span>
+            <div>
+              <h3>Favorites</h3><small>Quick access to starred contacts</small>
+            </div>
+          </div>
+          <div id="favList"></div>
+        </div>
+        <div class="card side emg">
+          <div class="side-head row"><span class="icon red small"><i class="fa-solid fa-heart-pulse"></i></span>
+            <div>
+              <h3>Emergency</h3><small>Important contacts for urgent calls</small>
+            </div>
+          </div>
+          <div id="emgList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="modal">
+    <form id="form" novalidate>
+      <div class="modal-head">
+        <h3 id="modalTitle">Add New Contact</h3><button type="button" class="tool close" aria-label="Close"><i
+            class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="photo">
+          <span class="avatar big" id="preview"><i class="fa-solid fa-user"></i></span>
+          <label class="btn gray"><i class="fa-solid fa-camera"></i> Change Photo<input type="file" id="photo"
+              accept="image/*" hidden></label>
+        </div>
+        <label for="fullName">Full Name <em>*</em></label>
+        <input id="fullName" placeholder="Enter full name">
+        <label for="phone">Phone Number <em>*</em></label>
+        <input id="phone" type="tel" placeholder="e.g., 01012345678">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" placeholder="name@example.com">
+        <label for="address">Address</label>
+        <input id="address" placeholder="Enter address">
+        <label for="group">Group</label>
+        <select id="group">
+          <option value="">Select a group</option>
+          <option>Family</option>
+          <option>Friends</option>
+          <option>Work</option>
+          <option>School</option>
+          <option>Other</option>
+        </select>
+        <label for="notes">Notes</label>
+        <textarea id="notes" rows="2" placeholder="Add notes about this contact"></textarea>
+        <div class="checks">
+          <label><input type="checkbox" id="favorite"> <i class="fa-solid fa-star star"></i> Favorite</label>
+          <label><input type="checkbox" id="emergency"> <i class="fa-solid fa-heart-pulse heart"></i> Emergency</label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn gray close">Cancel</button>
+          <button class="btn primary"><i class="fa-solid fa-check"></i> Save Contact</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+
+</html>
